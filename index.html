@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my kalkulator </title>
+    <link rel="stylesheet" href="style-1.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Luas Persegi Panjang</h2>
+        
+    <!-- Bagian Input -->
+    <div class="form-group">
+    <label for="panjang">Panjang (cm):</label>
+    <input type="number" id="panjang" placeholder="Masukkan nilai panjang" required>
+    </div>
+
+    <div class="form-group">
+    <label for="lebar">Lebar (cm):</label>
+    <input type="number" id="lebar" placeholder="Masukkan nilai lebar" required>
+    </div>
+
+    <button onclick="hitungLuas()">Hitung Luas</button>
+
+    <!-- Bagian Output -->
+    <div class="output-box" id="hasilOutput">
+    <p><strong>Detail Perhitungan:</strong></p>
+    <p>Panjang: <span id="outPanjang">0</span> cm</p>
+    <p>Lebar: <span id="outLebar">0</span> cm</p><hr>
+    <p><strong>Luas: <span id="outLuas">0</span> cm²</strong></p>
+    </div>
+    </div>
+    
+<script>
+function hitungLuas() {
+// Mengambil nilai dari input
+const panjang = parseFloat(document.getElementById("panjang").value);
+const lebar = parseFloat(document.getElementById("lebar").value);
+
+// Validasi input agar tidak kosong atau negatif
+if (isNaN(panjang) || isNaN(lebar) || panjang <= 0 || lebar <= 0) {
+alert("Harap masukkan angka yang valid (lebih dari 0) untuk panjang dan lebar!");
+return;
+}
+
+// Menghitung luas
+const luas = panjang * lebar;
+
+// Menampilkan kembali input dan hasil output ke layar
+document.getElementById("outPanjang").innerText = panjang;
+document.getElementById("outLebar").innerText = lebar;
+document.getElementById("outLuas").innerText = luas;
+
+// Memunculkan kotak hasil
+document.getElementById("hasilOutput").style.display = "block";}
+</script>
+</body>
+
+</html>
